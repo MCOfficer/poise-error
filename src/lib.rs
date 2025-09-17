@@ -199,7 +199,7 @@ pub async fn try_handle_error<U>(
         }
         FrameworkError::Command { mut error, ctx, .. } => {
             let invocation_string = ctx.invocation_string();
-            let description = format!("```\n{error:?}\n```");
+            let description = format!("```\n{error:#}\n```");
 
             if error.is::<UserError>() {
                 dedup_error_chain(&mut error);
@@ -499,7 +499,7 @@ pub async fn try_handle_error<U>(
                         .embed(
                             CreateEmbed::new()
                                 .title("Failed to perform check")
-                                .description(format!("```\n{error:?}\n```"))
+                                .description(format!("```\n{error:#}\n```"))
                                 .footer(CreateEmbedFooter::new(BOT_ERROR))
                                 .color(DANGER),
                         )
